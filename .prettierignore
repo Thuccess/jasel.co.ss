@@ -1,0 +1,9 @@
+.checkpoints
+.npm-cache
+.next
+node_modules
+public
+src/assets
+test-results
+playwright-report
+package-lock.json
