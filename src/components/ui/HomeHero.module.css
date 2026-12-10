@@ -81,57 +81,18 @@
   height: 17px;
   color: var(--jasel-navy-800);
 }
-.artwork {
+.visual {
   position: relative;
-  isolation: isolate;
   aspect-ratio: 1.04;
   overflow: hidden;
   border: 1px solid var(--jasel-navy-900);
   border-radius: 2px 2px 5.5rem 2px;
-  background: linear-gradient(
-    145deg,
-    var(--jasel-navy-900),
-    var(--jasel-navy-950)
-  );
+  background: var(--jasel-blue-50);
   box-shadow: 0 24px 60px -42px #041f3d80;
 }
-.artSvg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.artIdentity {
-  position: absolute;
-  z-index: 1;
-  inset: 1.75rem 1.75rem auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  color: #c9d7e4;
-  font-size: 0.875rem;
-}
-.artIdentity > span:first-child {
-  color: white;
-  font-weight: 650;
-  letter-spacing: 0.13em;
-}
-.artMotto {
-  position: absolute;
-  left: 1.75rem;
-  bottom: 1.5rem;
-  margin: 0;
-  color: #e4edf4;
-  font-size: 0.875rem;
-}
-.artCorner {
-  position: absolute;
-  left: 1.75rem;
-  bottom: 4rem;
-  width: 1.25rem;
-  height: 1px;
-  background: var(--jasel-gold-300);
+.photo {
+  object-fit: cover;
+  object-position: center;
 }
 .themes {
   color: var(--jasel-navy-800);
@@ -203,20 +164,8 @@
     max-width: 36ch;
     margin-top: 1.5rem;
   }
-  .artwork {
+  .visual {
     border-bottom-right-radius: 4rem;
-  }
-  .artIdentity {
-    inset: 1.25rem 1.25rem auto;
-    font-size: 0.8125rem;
-  }
-  .artMotto {
-    left: 1.25rem;
-    bottom: 1.25rem;
-  }
-  .artCorner {
-    left: 1.25rem;
-    bottom: 3.5rem;
   }
   .pathways {
     grid-template-columns: 1fr;
