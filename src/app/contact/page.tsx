@@ -59,6 +59,16 @@ export default async function ContactPage({
             </p>
           )}
           <p>
+            <a className="icon-detail" href={contact.whatsappUrl}>
+              <Icon name="phone" />
+              <span>
+                WhatsApp
+                <br />
+                {contact.whatsapp}
+              </span>
+            </a>
+          </p>
+          <p>
             Use this form for business enquiries, training discussions or
             collaboration requests.
           </p>

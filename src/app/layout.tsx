@@ -21,6 +21,10 @@ export const metadata: Metadata = {
     template: '%s | JASEL COMPANY',
   },
   description: company.description,
+  icons: {
+    icon: { url: company.logo, type: 'image/png' },
+    apple: company.logo,
+  },
   robots: siteUrl
     ? { index: true, follow: true }
     : { index: false, follow: false },

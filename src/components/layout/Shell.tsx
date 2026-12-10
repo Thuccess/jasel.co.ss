@@ -2,6 +2,7 @@ import { Icon } from '@/components/ui/Icon';
 import Image from 'next/image';
 import Link from 'next/link';
 import { company } from '@/content/company';
+import { contact } from '@/config/contact';
 import { programmes } from '@/content/programmes';
 import { Navigation } from './Navigation';
 export function Logo() {
@@ -84,6 +85,16 @@ export function SiteFooter() {
                 South Sudan
               </span>
             </span>
+            <p className="footer-whatsapp">
+              <a className="icon-detail" href={contact.whatsappUrl}>
+                <Icon name="phone" />
+                <span>
+                  WhatsApp
+                  <br />
+                  {contact.whatsapp}
+                </span>
+              </a>
+            </p>
           </div>
           <nav aria-label="Footer company links">
             <h3>Discover JASEL</h3>

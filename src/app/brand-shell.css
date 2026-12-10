@@ -453,6 +453,10 @@
   line-height: 1.8;
   color: #b6c4d2;
 }
+.footer-identity > .footer-whatsapp {
+  font-size: 12px;
+  margin: 16px 0 0;
+}
 .footer-directory h3 {
   color: #f6cf69;
   font-size: 10px;
@@ -767,8 +771,12 @@
   }
   .footer-identity > p {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     font-size: 13px;
+    margin: 0;
+  }
+  .footer-identity > .footer-whatsapp {
+    grid-row: 2;
     margin: 0;
   }
   .footer-location {
