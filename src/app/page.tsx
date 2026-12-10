@@ -1,5 +1,7 @@
+import { HomeHero } from '@/components/ui/HomeHero';
 import { Icon } from '@/components/ui/Icon';
 import { TrainingFormats } from '@/components/ui/TrainingFormats';
+import { FounderPortrait } from '@/components/ui/FounderPortrait';
 import Image from 'next/image';
 import {
   BusinessAreas,
@@ -7,7 +9,7 @@ import {
   EnquiryFAQ,
 } from '@/components/ui/CompanyProfile';
 import Link from 'next/link';
-import { company, audiences } from '@/content/company';
+import { company, founder, audiences } from '@/content/company';
 import {
   Section,
   GrowthTimeline,
@@ -23,99 +25,7 @@ export const metadata = pageMetadata(
 export default function HomePage() {
   return (
     <div className="home-page">
-      <section className="editorial-hero" aria-labelledby="home-heading">
-        <div className="container">
-          <div className="hero-kicker">
-            <span>JASEL COMPANY</span>
-            <span>Juba, South Sudan / A world of possibility</span>
-          </div>
-          <div className="editorial-hero-grid">
-            <div className="editorial-hero-copy">
-              <p className="eyebrow">Strategy. Entrepreneurship. Leadership.</p>
-              <h1 id="home-heading">
-                <span>Building</span>
-                <span>businesses.</span>
-                <em>Developing leaders.</em>
-                <em>Creating opportunities.</em>
-              </h1>
-              <p className="hero-introduction">
-                Ambition is a beginning.
-                <br />
-                Let’s give yours a clear direction.
-              </p>
-              <p className="hero-description">
-                Business advice, practical learning and meaningful connections
-                for entrepreneurs, professionals and organizations in South
-                Sudan.
-              </p>
-              <div className="editorial-hero-actions">
-                <Link className="button" href="/book-consultation">
-                  Book a consultation{' '}
-                  <span aria-hidden="true">
-                    <Icon name="arrowUpRight" />
-                  </span>
-                </Link>
-                <Link className="editorial-text-link" href="/services">
-                  Explore our expertise{' '}
-                  <span aria-hidden="true">
-                    <Icon name="arrowRight" />
-                  </span>
-                </Link>
-              </div>
-            </div>
-            <figure className="editorial-hero-figure">
-              <div className="editorial-hero-image">
-                <Image
-                  src="/images/business-team.jpg"
-                  alt="Business professionals discussing strategy around a meeting table"
-                  fill
-                  sizes="(max-width: 760px) 100vw, 48vw"
-                  priority
-                />
-              </div>
-              <figcaption>
-                <span className="figure-index" aria-hidden="true">
-                  01 —
-                </span>
-                <div>
-                  <strong>
-                    Ideas become possibilities.
-                    <br />
-                    People make them happen.
-                  </strong>
-                  <span>Business & professional development</span>
-                </div>
-                <Link href="/about" aria-label="Get to know JASEL">
-                  <Icon name="arrowUpRight" />
-                </Link>
-              </figcaption>
-            </figure>
-          </div>
-          <nav className="hero-pathways" aria-label="Find your direction">
-            <p>
-              A place to start<span>Where do you want to go?</span>
-            </p>
-            <Link href="/services">
-              <span>01</span>Strengthen my business{' '}
-              <span aria-hidden="true">
-                <Icon name="arrowUpRight" />
-              </span>
-            </Link>
-            <Link href="/training">
-              <span>02</span>Develop my skills{' '}
-              <span aria-hidden="true">
-                <Icon name="arrowUpRight" />
-              </span>
-            </Link>
-            <Link href="/contact">
-              <span>03</span>Build a partnership{' '}
-              <span aria-hidden="true">
-                <Icon name="arrowUpRight" />
-              </span>
-            </Link>
-          </nav>
-        </div>
-      </section>
+      <HomeHero />
       <Section
         eyebrow="A practical partner for your ambition"
         title="Big ambition. A clearer way forward."
@@ -148,17 +58,12 @@ export default function HomePage() {
         title="Business growth starts with people."
       >
         <div className="founder-feature">
-          <div className="founder-type" aria-hidden="true">
-            JA<span>JASEL COMPANY</span>
-          </div>
+          <FounderPortrait />
           <div>
             <p className="eyebrow">Founder & Chief Executive Officer</p>
-            <h3 className="display-name">Jasmine Achok</h3>
-            <p>
-              Jasmine Achok is the Founder and CEO of JASEL COMPANY. Discover
-              the company’s focus on business growth, entrepreneurship and
-              professional development.
-            </p>
+            <h3 className="display-name">{founder.name}</h3>
+            <p className="founder-specialism">{founder.title}</p>
+            <p>{founder.bio}</p>
             <Link className="text-link" href="/founder">
               Meet our founder <Icon name="arrowUpRight" />
             </Link>

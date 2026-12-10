@@ -3,7 +3,7 @@ import { Manrope } from 'next/font/google';
 import { SiteHeader, SiteFooter } from '@/components/layout/Shell';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { JsonLd } from '@/components/ui/Editorial';
-import { company } from '@/content/company';
+import { company, founder } from '@/content/company';
 import { siteUrl } from '@/config/site';
 import './globals.css';
 import './brand-shell.css';
@@ -59,7 +59,11 @@ export default function RootLayout({
             founder: {
               '@type': 'Person',
               name: company.founder,
-              jobTitle: 'Founder and Chief Executive Officer',
+              jobTitle: [founder.role, founder.title],
+              description: founder.bio,
+              ...(siteUrl
+                ? { image: new URL(founder.portrait, siteUrl).href }
+                : {}),
             },
           }}
         />

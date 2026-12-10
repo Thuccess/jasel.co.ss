@@ -1,5 +1,6 @@
 import { Icon } from '@/components/ui/Icon';
 import Link from 'next/link';
+import { FounderPortrait } from '@/components/ui/FounderPortrait';
 import {
   PageHero,
   Breadcrumbs,
@@ -17,7 +18,7 @@ import {
   OrganizationStructure,
   ProfileDownload,
 } from '@/components/ui/CompanyProfile';
-import { audiences, company } from '@/content/company';
+import { audiences, company, founder } from '@/content/company';
 import { pageMetadata } from '@/config/site';
 export const metadata = pageMetadata(
   'About JASEL',
@@ -102,17 +103,16 @@ export default function AboutPage() {
         </Section>
       </div>
       <Section eyebrow="Leadership" title="Meet Jasmine Achok.">
-        <div className="intro-copy">
-          <p className="lead">
-            Founder and Chief Executive Officer of JASEL COMPANY.
-          </p>
-          <p>
-            JASEL’s focus spans entrepreneurship, enterprise development,
-            business growth and professional learning.
-          </p>
-          <Link className="text-link" href="/founder">
-            Explore our leadership <Icon name="arrowUpRight" />
-          </Link>
+        <div className="founder-feature">
+          <FounderPortrait />
+          <div>
+            <p className="lead">{founder.title}</p>
+            <p>{founder.role} — JASEL Company</p>
+            <p>{founder.bio}</p>
+            <Link className="text-link" href="/founder">
+              Explore our leadership <Icon name="arrowUpRight" />
+            </Link>
+          </div>
         </div>
       </Section>
       <Section

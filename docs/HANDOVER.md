@@ -14,7 +14,7 @@ Node 24.x is pinned, matching the installed 24.16.0 runtime. Next.js was updated
 | ----------------------------------------- | ------------------------------------------------------------------------- |
 | `/`                                       | Ten-part editorial homepage                                               |
 | `/about`                                  | Company scope, audiences, growth method, leadership                       |
-| `/founder`                                | Confirmed Jasmine Achok identity and role; no invented biography/portrait |
+| `/founder`                                | Owner-supplied Jasmine Achok biography and portrait, role and focus areas |
 | `/services`                               | Six-service numbered index                                                |
 | `/services/business-consulting`           | Advisory, planning, operations                                            |
 | `/services/coaching-mentorship`           | Individual/group support                                                  |
@@ -190,3 +190,17 @@ Extended the existing shared SVG icon component for navigation, direction, downl
 Text labels remain visible; SVGs are hidden from assistive technology and cannot receive focus. Icon-only controls retain their existing accessible labels. Navigation and form unit checks now identify controls by their plain text names. The original logo and decorative footer signature are preserved. No dependency was added.
 
 Verification: production build, TypeScript and changed-file ESLint pass. Four form unit tests pass, and both navigation unit tests pass using a thread worker after local fork-worker startup timeouts. Seven Chrome workflows pass: mobile dialog keyboard/focus behavior, catalogue search/filter/reset/empty-state controls, contact/consultation validation and unavailable states, all public routes at 320/768/1440 pixels, and the ten-page keyboard/axe accessibility audit. Desktop header/hero and mobile footer captures were visually reviewed; screenshots are retained under `test-results/shell-*.png`. No backend configuration or deployment changed.
+
+## Supplied founder portrait and biography — 8 December 2026
+
+The owner supplied `public/assets/aistudio/founder.png` and confirmed Jasmine Achok's positioning as Business Growth Coach & Mentor and Founder & CEO of JASEL Company. Her approved biography describes helping entrepreneurs build profitable businesses, attract customers and increase sales through mentorship, business strategy and digital marketing. The profile includes Money, Business, Sales and Leadership as focus areas and Juba, South Sudan as her location. These supplied details resolve the earlier portrait/biography gaps recorded above; no qualifications, testimonials or results were added.
+
+Home, About and Founder use shared founder content and a shared responsive portrait component. The real portrait replaces the initials panels, retains its full square framing, has descriptive alternative text and explicit dimensions, and loads with priority on the founder page. The founder page includes the supplied biography, focus areas and a working link to request a business-goals consultation. Page metadata and Person/Organization structured data reflect the same approved information.
+
+Verification: production build and TypeScript pass. Five existing Chrome workflows pass: all public routes at 320/768/1440 pixels, internal links/images and the ten-page keyboard/axe audit. The portrait loads on all three updated pages at desktop and phone widths. The founder biography, photograph and lower call to action were visually reviewed; captures are retained under `test-results/founder-*.png`. Test-owned servers stopped on completion. No deployment or backend settings changed.
+
+## Image-free homepage hero — 8 December 2026
+
+Replaced the homepage hero photograph and image caption with a navy typographic composition: “Ideas. Direction. Possibility.” Gold and muted blue arch linework is drawn entirely in CSS, with decorative geometry hidden from assistive technology. The lower panel retains the company message and provides a visible About JASEL link with a keyboard focus indicator. The panel adapts to desktop, tablet and phone widths. Existing consultation/service actions, hero pathways and the founder portrait below are retained. Removed the unused hero-photo CSS and caption-icon overrides.
+
+Verification: production build and TypeScript pass. Four existing Chrome workflows pass: all public routes at 320/768/1440 pixels and the ten-page keyboard/axe accessibility audit. Visual captures at 320/375/768/1440 pixels confirm the typographic panel is readable, with no hero image elements and one founder portrait retained below. Captures are retained under `test-results/designed-hero-*.png`. No dependencies were added and no deployment settings changed.

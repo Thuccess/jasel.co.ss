@@ -211,56 +211,93 @@
   display: inline-flex;
   gap: 16px;
 }
-.editorial-hero-figure {
-  margin: 0;
+.hero-brand-panel {
   min-width: 0;
-  border-top: 5px solid var(--jasel-gold-500);
-}
-.editorial-hero-image {
-  position: relative;
-  height: 430px;
-  overflow: hidden;
-  background: #e6e1d5;
-}
-.editorial-hero-image img {
-  object-fit: cover;
-  object-position: 54% center;
-  height: 100%;
-}
-.editorial-hero-figure figcaption {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
   background: var(--jasel-navy-900);
-  color: white;
-  padding: 25px;
+  color: #fff;
+  border-top: 4px solid var(--jasel-gold-500);
 }
-.figure-index {
+.hero-brand-poster {
+  position: relative;
+  isolation: isolate;
+  min-height: 430px;
+  padding: 40px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero-brand-label {
+  position: relative;
+  margin: 0 0 60px;
+  max-width: 200px;
   color: var(--jasel-gold-300);
-  font-size: 11px;
-  padding-top: 3px;
-  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
 }
-.editorial-hero-figure figcaption strong {
-  font-size: 16px;
-  line-height: 1.4;
+.hero-brand-statement {
+  position: relative;
+  margin: 0;
+  font-size: clamp(3.25rem, 5vw, 4.5rem);
+  line-height: 1.06;
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.055em;
 }
-.editorial-hero-figure figcaption div > span {
-  display: block;
-  font-size: 9px;
-  color: #bfccda;
-  margin-top: 12px;
-}
-.editorial-hero-figure figcaption > a {
-  margin-left: auto;
+.hero-brand-statement em {
   color: var(--jasel-gold-300);
-  font-size: 30px;
-  line-height: 1;
-  min-width: 40px;
-  min-height: 40px;
-  text-align: right;
+  font-style: normal;
+}
+.hero-brand-motif {
+  position: absolute;
+  z-index: -1;
+  width: 230px;
+  height: 320px;
+  top: -48px;
+  right: -64px;
+  border: 1px solid #6587a7;
+  border-radius: 140px 140px 0 0;
+  transform: rotate(28deg);
+}
+.hero-brand-motif::before,
+.hero-brand-motif::after {
+  content: '';
+  position: absolute;
+  inset: 25px;
+  border: 1px solid #6587a7;
+  border-radius: inherit;
+}
+.hero-brand-motif::after {
+  inset: 50px;
+  border-color: var(--jasel-gold-300);
+}
+.hero-brand-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin: 0 32px;
+  padding: 22px 8px;
+  border-top: 1px solid #627e99;
+}
+.hero-brand-caption p {
+  flex: 1 1 200px;
+  margin: 0;
+  color: #e4edf4;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.hero-brand-caption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--jasel-gold-300);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.hero-brand-caption a:hover {
+  color: white;
 }
 .hero-pathways {
   border-top: 1px solid #d9d9d2;
@@ -523,7 +560,7 @@
   gap: 22px;
 }
 .brand-footer a:focus-visible,
-.editorial-hero-figure a:focus-visible {
+.hero-brand-panel a:focus-visible {
   outline-color: var(--jasel-gold-300);
 }
 @media (max-width: 1270px) {
@@ -555,18 +592,16 @@
   .editorial-hero-copy h1 {
     font-size: 4.1rem;
   }
-  .editorial-hero-image {
-    height: 410px;
+  .hero-brand-poster {
+    min-height: 380px;
+    padding: 28px;
   }
-  .editorial-hero-figure figcaption {
-    padding: 20px;
-    gap: 12px;
+  .hero-brand-statement {
+    font-size: clamp(2.65rem, 5.5vw, 3.4rem);
   }
-  .editorial-hero-figure figcaption strong {
-    font-size: 14px;
-  }
-  .figure-index {
-    display: none;
+  .hero-brand-caption {
+    margin-inline: 28px;
+    padding-inline: 0;
   }
   .hero-pathways {
     grid-template-columns: repeat(3, 1fr);
@@ -656,17 +691,16 @@
     gap: 22px;
     margin-top: 24px;
   }
-  .editorial-hero-image {
-    height: 320px;
+  .hero-brand-poster {
+    min-height: 300px;
   }
-  .editorial-hero-figure figcaption {
-    padding: 22px;
+  .hero-brand-statement {
+    font-size: clamp(2.6rem, 9vw, 3.75rem);
   }
-  .editorial-hero-figure figcaption strong {
-    font-size: 16px;
-  }
-  .figure-index {
-    display: block;
+  .hero-brand-motif {
+    width: 190px;
+    height: 230px;
+    top: -80px;
   }
   .hero-pathways {
     display: flex;
@@ -799,15 +833,6 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
-  }
-  .editorial-hero-image {
-    height: 270px;
-  }
-  .figure-index {
-    display: none;
-  }
-  .editorial-hero-figure figcaption {
-    padding: 20px;
   }
   .footer-colophon {
     flex-direction: column;

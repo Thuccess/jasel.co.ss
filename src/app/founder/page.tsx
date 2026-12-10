@@ -1,6 +1,7 @@
 import { Icon } from '@/components/ui/Icon';
 import Link from 'next/link';
-import { organizationFunctions } from '@/content/company';
+import { FounderPortrait } from '@/components/ui/FounderPortrait';
+import { founder, organizationFunctions } from '@/content/company';
 import {
   PageHero,
   Breadcrumbs,
@@ -8,10 +9,10 @@ import {
   ConsultationCTA,
   JsonLd,
 } from '@/components/ui/Editorial';
-import { pageMetadata } from '@/config/site';
+import { pageMetadata, siteUrl } from '@/config/site';
 export const metadata = pageMetadata(
   'Jasmine Achok — Founder and CEO',
-  'Meet Jasmine Achok, Founder and Chief Executive Officer of JASEL COMPANY in Juba, South Sudan.',
+  `${founder.name}, ${founder.title} and Founder & CEO of JASEL COMPANY in ${founder.location}. ${founder.bio}`,
   '/founder',
 );
 export default function FounderPage() {
@@ -22,19 +23,26 @@ export default function FounderPage() {
       />
       <PageHero
         eyebrow="Our leadership"
-        title="Jasmine Achok"
+        title={founder.name}
         description="Founder & Chief Executive Officer · JASEL COMPANY"
       />
-      <Section title="Leadership with a focus on business development.">
+      <Section title={founder.title}>
         <div className="founder-feature">
-          <div className="founder-type" aria-hidden="true">
-            JA<span>FOUNDER & CEO</span>
-          </div>
+          <FounderPortrait priority />
           <div>
-            <p className="lead">
-              Jasmine Achok is the Founder and Chief Executive Officer of JASEL
-              COMPANY, based in Malakia, Juba, South Sudan.
+            <p className="eyebrow">{founder.role} — JASEL Company</p>
+            <p className="lead">{founder.bio}</p>
+            <p className="icon-detail">
+              <Icon name="location" /> Based in {founder.location}.
             </p>
+            <div className="founder-focus">
+              <p className="eyebrow">Areas of focus</p>
+              <ul>
+                {founder.focusAreas.map((area) => (
+                  <li key={area}>{area}</li>
+                ))}
+              </ul>
+            </div>
             <p>
               Jasmine provides overall leadership for vision, strategy, business
               development, partnerships, financial growth, corporate
@@ -45,8 +53,8 @@ export default function FounderPage() {
               To discuss a business challenge, a training need or a potential
               collaboration, start a conversation with JASEL.
             </p>
-            <Link className="text-link" href="/contact">
-              Discuss a collaboration <Icon name="arrowUpRight" />
+            <Link className="text-link" href="/book-consultation">
+              Discuss your business goals <Icon name="arrowUpRight" />
             </Link>
           </div>
         </div>
@@ -71,8 +79,17 @@ export default function FounderPage() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Person',
-          name: 'Jasmine Achok',
-          jobTitle: 'Founder and Chief Executive Officer',
+          name: founder.name,
+          jobTitle: [founder.role, founder.title],
+          description: founder.bio,
+          image: siteUrl
+            ? new URL(founder.portrait, siteUrl).href
+            : founder.portrait,
+          knowsAbout: founder.focusAreas,
+          homeLocation: {
+            '@type': 'Place',
+            name: founder.location,
+          },
           worksFor: { '@type': 'Organization', name: 'JASEL COMPANY' },
         }}
       />

@@ -11,6 +11,15 @@ export const company = {
   vision:
     'To become a leading business development and entrepreneurship company in South Sudan, creating opportunities for entrepreneurs, businesses and young professionals to grow and succeed.',
 };
+export const founder = {
+  name: company.founder,
+  role: 'Founder & CEO',
+  title: 'Business Growth Coach & Mentor',
+  bio: 'Helping entrepreneurs build profitable businesses, attract customers, and increase sales through mentorship, business strategy, and digital marketing.',
+  focusAreas: ['Money', 'Business', 'Sales', 'Leadership'],
+  location: 'Juba, South Sudan',
+  portrait: '/assets/aistudio/founder.png',
+};
 export const businessAreas = [
   {
     title: 'JASEL Academy',
